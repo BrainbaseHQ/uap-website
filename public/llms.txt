@@ -1,0 +1,20 @@
+# UAP — Universal Agent Protocol
+
+> One declarative agent format. Define an AI agent once — instructions,
+> commands, subagents, skills, MCP servers, hooks, permissions — in
+> agent.uap.yaml, and pack/unpack it into any harness: Claude Code, Codex,
+> OpenCode, Cursor, Factory, or Devin. Hub-and-spoke adapters, honest
+> per-component fidelity reports, secrets never stored in bundles.
+
+## Docs
+
+- [Introduction](/docs/): why UAP exists — the N×M agent-portability problem
+- [The agent format](/docs/format/): the canonical agent.uap.yaml, component by component
+- [Harness support matrix](/docs/harnesses/): native/emulated/planned per component per harness
+- [CLI](/docs/cli/): uap pack, unpack, convert, validate
+
+## Source
+
+- Spec: https://github.com/BrainbaseHQ/uap/blob/main/spec/SPEC.md
+- JSON Schema: https://github.com/BrainbaseHQ/uap/blob/main/spec/uap.schema.json
+- Repository: https://github.com/BrainbaseHQ/uap
