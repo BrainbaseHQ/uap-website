@@ -32,13 +32,17 @@ export default function CliPage() {
       </p>
 
       <h2 id="install">Install</h2>
-      <Code lang="bash">{`git clone ${GITHUB_URL.replace('https://', 'https://')}
-cd uap
-npm install
-npm run build                  # bundles the binary → packages/cli/dist/uap.js
-npm link --workspace uap-cli   # puts \`uap\` on your PATH
+      <Code lang="bash">{`npm install -g uap-protocol    # puts \`uap\` on your PATH
 
 uap --help`}</Code>
+      <p>
+        Or from source:{' '}
+        <code>
+          git clone {GITHUB_URL.replace('https://', '')} && npm install && npm link --workspace
+          uap-protocol
+        </code>
+        .
+      </p>
 
       <h2 id="pack">uap pack</h2>
       <p>Capture a harness layout as a UAP bundle.</p>
