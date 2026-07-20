@@ -60,6 +60,11 @@ export const metadata: Metadata = {
     images: ['/og.png'],
   },
   icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    shortcut: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
   robots: { index: true, follow: true },
