@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import { GeistPixelSquare } from 'geist/font/pixel';
 import { Navbar } from '@/components/Navbar';
@@ -45,12 +45,20 @@ export const metadata: Metadata = {
     url: SITE_URL,
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
   },
   robots: { index: true, follow: true },
   alternates: { canonical: './' },
+  applicationName: 'Universal Agent Protocol',
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f7f7f4' },
+    { media: '(prefers-color-scheme: dark)', color: '#14120b' },
+  ],
 };
 
 // Applies stored/system theme before first paint (no flash).

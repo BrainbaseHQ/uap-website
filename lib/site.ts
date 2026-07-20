@@ -1,7 +1,7 @@
 // Site-wide constants. Set NEXT_PUBLIC_SITE_URL at build time once a real
 // domain exists; the fallback keeps sitemap/canonical URLs well-formed.
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://uap.brainbase.com';
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://uap-brainbasehq.vercel.app';
 
 export const SITE_NAME = 'UAP — Universal Agent Protocol';
 export const SITE_DESCRIPTION =
