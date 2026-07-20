@@ -43,11 +43,24 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        type: 'image/png',
+        alt: 'UAP — No more walled gardens. An open format that defines an agent in a single YAML document, installable into any supported coding harness.',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
+    images: ['/og.png'],
+  },
+  icons: {
+    apple: '/apple-touch-icon.png',
   },
   robots: { index: true, follow: true },
   alternates: { canonical: './' },
