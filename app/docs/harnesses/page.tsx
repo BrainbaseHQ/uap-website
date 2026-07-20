@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Code } from '@/components/Code';
 import { DocPage } from '@/components/DocPage';
 import { SupportMatrix } from '@/components/SupportMatrix';
 import { CapabilityLegend } from '@/components/CapabilityBadge';
 import { HARNESSES } from '@/lib/harnesses';
+import { HarnessLogo } from '@/components/HarnessLogo';
 
 export const metadata: Metadata = {
   title: 'Harness support matrix',
@@ -17,6 +19,12 @@ export default function HarnessesOverview() {
     <DocPage
       prev={{ title: 'The agent format', href: '/docs/format/' }}
       next={{ title: HARNESSES[0]!.name, href: `/docs/harnesses/${HARNESSES[0]!.slug}/` }}
+      toc={[
+        { id: 'capability-levels', title: 'Capability levels' },
+        { id: 'support-matrix', title: 'Support matrix' },
+        { id: 'the-harnesses', title: 'The harnesses' },
+        { id: 'reading-a-conversion', title: 'Reading a conversion' },
+      ]}
     >
       <h1>Harnesses</h1>
       <p className="lead">
@@ -61,8 +69,11 @@ export default function HarnessesOverview() {
             href={`/docs/harnesses/${h.slug}/`}
             className="group rounded-lg border border-line p-4 transition-colors hover:bg-bg-subtle"
           >
-            <div className="flex items-baseline justify-between">
-              <span className="text-sm font-semibold">{h.name}</span>
+            <div className="flex items-center justify-between">
+              <span className="flex items-center gap-2 text-sm font-semibold">
+                <HarnessLogo slug={h.slug} className="size-4" />
+                {h.name}
+              </span>
               <span className="font-mono text-[11px] text-fg-muted">{h.vendor}</span>
             </div>
             <p className="mt-1.5 text-[13px] leading-relaxed text-fg-muted">{h.blurb}</p>
@@ -76,13 +87,11 @@ export default function HarnessesOverview() {
         one line per component. A conversion is <em>lossy</em> iff anything was
         emulated or skipped, and the report tells you exactly what and why:
       </p>
-      <pre>
-        <code>{`  ✅ instructions/core
+      <Code lang="text">{`  ✅ instructions/core
   ◐  instructions/frontend-rules  (activation "auto" folded into AGENTS.md)
   —  commands/triage              (commands not supported by this adapter yet)
 
-  unpack was LOSSY — see entries above.`}</code>
-      </pre>
+  unpack was LOSSY — see entries above.`}</Code>
     </DocPage>
   );
 }

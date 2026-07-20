@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { Code } from '@/components/Code';
 import { DocPage } from '@/components/DocPage';
 import { CapabilityBadge } from '@/components/CapabilityBadge';
 import { COMPONENTS, COMPONENT_LABELS, HARNESSES, getHarness } from '@/lib/harnesses';
+import { HarnessLogo } from '@/components/HarnessLogo';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -40,25 +42,90 @@ export default async function HarnessPage({ params }: Props) {
           : { title: 'Harness overview', href: '/docs/harnesses/' }
       }
       next={next ? { title: next.name, href: `/docs/harnesses/${next.slug}/` } : undefined}
+      toc={[
+        { id: 'usage', title: 'Pack & unpack' },
+        { id: 'component-mapping', title: 'Where components land' },
+        { id: 'fidelity', title: 'Fidelity notes' },
+      ]}
     >
-      <h1>{h.name}</h1>
-      <p className="lead">{h.blurb}</p>
-      <p>
-        Adapter id: <code>{h.slug}</code> · Harness docs:{' '}
-        <a href={h.docsUrl}>{h.docsUrl.replace('https://', '')}</a>
-      </p>
+      <p className="!mt-0 text-sm font-medium !text-fg-muted">Harnesses</p>
+      <h1 className="flex items-center gap-3">
+        <HarnessLogo slug={h.slug} className="size-7" />
+        {h.name}
+      </h1>
+
+      {/* Spec grid */}
+      <div className="not-prose mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-4">
+        {(() => {
+          const counts = { native: 0, emulated: 0, planned: 0 };
+          for (const c of COMPONENTS) counts[h.mappings[c].capability]++;
+          const DOTS: Record<string, string> = {
+            native: 'bg-emerald-500 dark:bg-emerald-400',
+            emulated: 'bg-amber-500 dark:bg-amber-400',
+            planned: 'border border-neutral-400 dark:border-neutral-600',
+          };
+          const cells: { label: string; value: React.ReactNode }[] = [
+            {
+              label: 'Adapter ID',
+              value: <span className="font-mono text-[13px]">{h.slug}</span>,
+            },
+            { label: 'Vendor', value: h.vendor },
+            {
+              label: 'Docs',
+              value: (
+                <a
+                  href={h.docsUrl}
+                  className="inline-flex items-center gap-1 underline decoration-line underline-offset-2 transition-colors hover:decoration-fg"
+                >
+                  {new URL(h.docsUrl).hostname}
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="size-3 opacity-70"
+                  >
+                    <path d="M7 7h10v10" />
+                    <path d="M7 17 17 7" />
+                  </svg>
+                </a>
+              ),
+            },
+            { label: 'Scope', value: 'Project' },
+            ...(['native', 'emulated', 'planned'] as const).map((cap) => ({
+              label: cap[0]!.toUpperCase() + cap.slice(1),
+              value: (
+                <span className="inline-flex items-center gap-2">
+                  <span aria-hidden className={`size-2 rounded-full ${DOTS[cap]}`} />
+                  {counts[cap]} of {COMPONENTS.length}
+                </span>
+              ),
+            })),
+            { label: 'Round-trip', value: 'Digest-verified' },
+          ];
+          return cells.map((cell) => (
+            <div key={cell.label} className="bg-card px-4 py-2.5">
+              <div className="mb-0.5 text-[13px] text-fg-muted">{cell.label}</div>
+              <div className="text-sm text-fg">{cell.value}</div>
+            </div>
+          ));
+        })()}
+      </div>
+
+      <p className="lead !mt-8">{h.blurb}</p>
 
       <h2 id="usage">Pack &amp; unpack</h2>
-      <pre>
-        <code>{`# capture an existing ${h.name} project as a bundle
+      <Code lang="bash">{`# capture an existing ${h.name} project as a bundle
 uap pack --from ${h.slug}
 
 # install a bundle into a ${h.name} project
 uap unpack --to ${h.slug}
 
 # convert from ${h.name} to any other harness
-uap convert --from ${h.slug} --to <harness>`}</code>
-      </pre>
+uap convert --from ${h.slug} --to <harness>`}</Code>
 
       <h2 id="component-mapping">Where components land</h2>
       <p>

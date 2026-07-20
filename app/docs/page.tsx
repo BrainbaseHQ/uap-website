@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Code } from '@/components/Code';
 import { DocPage } from '@/components/DocPage';
 
 export const metadata: Metadata = {
@@ -11,7 +12,16 @@ export const metadata: Metadata = {
 
 export default function Introduction() {
   return (
-    <DocPage next={{ title: 'The agent format', href: '/docs/format/' }}>
+    <DocPage
+      next={{ title: 'The agent format', href: '/docs/format/' }}
+      toc={[
+        { id: 'the-problem', title: 'The problem' },
+        { id: 'what-uap-resolves', title: 'What UAP resolves' },
+        { id: 'design-principles', title: 'Design principles' },
+        { id: 'what-uap-is-not', title: 'What UAP is not' },
+        { id: 'next-steps', title: 'Next steps' },
+      ]}
+    >
       <h1>Introduction</h1>
       <p className="lead">
         UAP (Universal Agent Protocol) is an open, declarative format for
@@ -77,16 +87,14 @@ export default function Introduction() {
         <code>unpack</code>. <em>N</em> harnesses cost <em>N</em> adapters, not{' '}
         <em>N²</em> converters.
       </p>
-      <pre>
-        <code>{`# capture your Claude Code project as a portable bundle
+      <Code lang="bash">{`# capture your Claude Code project as a portable bundle
 uap pack --from claude-code
 
 # install the same agent for a teammate on Cursor
 uap unpack --to cursor
 
 # or convert directly
-uap convert --from claude-code --to codex`}</code>
-      </pre>
+uap convert --from claude-code --to codex`}</Code>
 
       <h2 id="design-principles">Design principles</h2>
       <ul>

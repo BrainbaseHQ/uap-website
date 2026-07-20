@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Code } from '@/components/Code';
 import { DocPage } from '@/components/DocPage';
 import { GITHUB_URL } from '@/lib/site';
 
@@ -15,6 +16,14 @@ export default function CliPage() {
     <DocPage
       prev={{ title: 'Introduction', href: '/docs/' }}
       next={{ title: 'The agent format', href: '/docs/format/' }}
+      toc={[
+        { id: 'install', title: 'Install' },
+        { id: 'pack', title: 'uap pack' },
+        { id: 'unpack', title: 'uap unpack' },
+        { id: 'convert', title: 'uap convert' },
+        { id: 'validate-adapters', title: 'Validate & adapters' },
+        { id: 'fidelity-reports', title: 'Fidelity reports' },
+      ]}
     >
       <h1>CLI: pack &amp; unpack</h1>
       <p className="lead">
@@ -23,22 +32,18 @@ export default function CliPage() {
       </p>
 
       <h2 id="install">Install</h2>
-      <pre>
-        <code>{`git clone ${GITHUB_URL.replace('https://', 'https://')}
+      <Code lang="bash">{`git clone ${GITHUB_URL.replace('https://', 'https://')}
 cd uap
 npm install
 npm run build                  # bundles the binary → packages/cli/dist/uap.js
 npm link --workspace uap-cli   # puts \`uap\` on your PATH
 
-uap --help`}</code>
-      </pre>
+uap --help`}</Code>
 
       <h2 id="pack">uap pack</h2>
       <p>Capture a harness layout as a UAP bundle.</p>
-      <pre>
-        <code>{`uap pack --from claude-code                  # pack the current directory
-uap pack --from codex ./service -o ./bundle  # read ./service, write to ./bundle`}</code>
-      </pre>
+      <Code lang="bash">{`uap pack --from claude-code                  # pack the current directory
+uap pack --from codex ./service -o ./bundle  # read ./service, write to ./bundle`}</Code>
       <div className="table-scroll">
         <table>
           <thead>
@@ -61,11 +66,9 @@ uap pack --from codex ./service -o ./bundle  # read ./service, write to ./bundle
 
       <h2 id="unpack">uap unpack</h2>
       <p>Render a bundle into a harness&apos;s on-disk layout.</p>
-      <pre>
-        <code>{`uap unpack --to codex                         # install ./agent.uap.yaml as codex
+      <Code lang="bash">{`uap unpack --to codex                         # install ./agent.uap.yaml as codex
 uap unpack --to cursor ./proj -b ./bundle     # bundle and project in different dirs
-uap unpack --to devin --on-unsupported error  # fail if anything can't be represented`}</code>
-      </pre>
+uap unpack --to devin --on-unsupported error  # fail if anything can't be represented`}</Code>
       <div className="table-scroll">
         <table>
           <thead>
@@ -93,26 +96,20 @@ uap unpack --to devin --on-unsupported error  # fail if anything can't be repres
         The hub-and-spoke conversion — <code>pack</code> then{' '}
         <code>unpack</code> through a temporary canonical bundle:
       </p>
-      <pre>
-        <code>{`uap convert --from claude-code --to codex`}</code>
-      </pre>
+      <Code lang="bash">{`uap convert --from claude-code --to codex`}</Code>
 
       <h2 id="validate-adapters">uap validate &amp; uap adapters</h2>
-      <pre>
-        <code>{`uap validate ./bundle        # schema, references, safety, hygiene
+      <Code lang="bash">{`uap validate ./bundle        # schema, references, safety, hygiene
 uap validate --strict        # warnings become errors
-uap adapters                 # capability tables for every harness`}</code>
-      </pre>
+uap adapters                 # capability tables for every harness`}</Code>
 
       <h2 id="fidelity-reports">Fidelity reports</h2>
       <p>Every command reports what happened to each component:</p>
-      <pre>
-        <code>{`  ✅ instructions/core
+      <Code lang="text">{`  ✅ instructions/core
   ◐  instructions/frontend-rules  (activation "auto" folded into CLAUDE.md)
   —  hooks/pre_tool_use[0]        (hooks not supported by this adapter yet)
 
-  unpack was LOSSY — see entries above.`}</code>
-      </pre>
+  unpack was LOSSY — see entries above.`}</Code>
       <p>
         <code>--json</code> emits the structured report for CI. Exit code{' '}
         <code>0</code> means success; <code>1</code> means an error, a failed

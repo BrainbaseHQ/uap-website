@@ -3,10 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { HARNESSES } from '@/lib/harnesses';
+import { HarnessLogo } from './HarnessLogo';
 
 interface NavItem {
   title: string;
   href: string;
+  logo?: string;
 }
 interface NavGroup {
   title: string;
@@ -15,7 +17,7 @@ interface NavGroup {
 
 const NAV: NavGroup[] = [
   {
-    title: 'Get started',
+    title: 'Get Started',
     items: [
       { title: 'Introduction', href: '/docs/' },
       { title: 'CLI: pack & unpack', href: '/docs/cli/' },
@@ -28,8 +30,12 @@ const NAV: NavGroup[] = [
   {
     title: 'Harnesses',
     items: [
-      { title: 'Overview & support matrix', href: '/docs/harnesses/' },
-      ...HARNESSES.map((h) => ({ title: h.name, href: `/docs/harnesses/${h.slug}/` })),
+      { title: 'Support matrix', href: '/docs/harnesses/' },
+      ...HARNESSES.map((h) => ({
+        title: h.name,
+        href: `/docs/harnesses/${h.slug}/`,
+        logo: h.slug,
+      })),
     ],
   },
 ];
@@ -37,33 +43,37 @@ const NAV: NavGroup[] = [
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Docs" className="space-y-6">
+    <nav aria-label="Docs" className="space-y-8">
       {NAV.map((group) => (
-        <div key={group.title}>
-          <div className="mb-2 font-mono text-[11px] font-medium uppercase tracking-wider text-fg-muted">
+        <div key={group.title} className="space-y-1">
+          <h2 className="whitespace-nowrap text-[12px] tracking-wider text-fg-muted">
             {group.title}
-          </div>
-          <ul className="space-y-px">
+          </h2>
+          <div className="space-y-0">
             {group.items.map((item) => {
               const active = pathname === item.href || pathname === item.href.replace(/\/$/, '');
               return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={onNavigate}
-                    aria-current={active ? 'page' : undefined}
-                    className={`block rounded-md px-2.5 py-1.5 text-sm transition-colors ${
-                      active
-                        ? 'bg-bg-subtle font-medium text-fg'
-                        : 'text-fg-muted hover:bg-bg-subtle hover:text-fg'
-                    }`}
-                  >
-                    {item.title}
-                  </Link>
-                </li>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={onNavigate}
+                  aria-current={active ? 'page' : undefined}
+                  className="group block h-[29px] cursor-pointer rounded-sm outline-none transition-colors"
+                >
+                  <div className="-mx-2 flex h-full items-center justify-between rounded px-2 py-1 group-hover:bg-bg-subtle/70">
+                    <span
+                      className={`flex items-center gap-2 whitespace-nowrap text-[15px] transition-colors ${
+                        active ? 'font-medium text-fg' : 'text-fg'
+                      }`}
+                    >
+                      {item.logo && <HarnessLogo slug={item.logo} className="size-3.5" />}
+                      {item.title}
+                    </span>
+                  </div>
+                </Link>
               );
             })}
-          </ul>
+          </div>
         </div>
       ))}
     </nav>
@@ -74,11 +84,11 @@ export function Sidebar() {
   return (
     <>
       {/* Desktop */}
-      <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-60 shrink-0 overflow-y-auto border-r border-line py-8 pr-6 md:block">
+      <aside className="sticky top-12 hidden h-[calc(100vh-3rem)] w-[280px] shrink-0 overflow-y-auto border-r border-line bg-card p-6 lg:block">
         <NavLinks />
       </aside>
       {/* Mobile */}
-      <details className="border-b border-line py-3 md:hidden">
+      <details className="border-b border-line px-5 py-3 lg:hidden">
         <summary className="cursor-pointer select-none text-sm font-medium text-fg-muted">
           Docs navigation
         </summary>

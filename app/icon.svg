@@ -1,4 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#171717"/>
-  <text x="16" y="21.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" fill="#ffffff">U</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 121.2436 140" fill="none">
+  <style>.f0{fill:#2e2e2e}.p0{fill:#f5f5f5}.f1{fill:#1c1c1c}.p1{fill:#d9d9d9}.f2{fill:#121212}.p2{fill:#b3b3b3}@media(prefers-color-scheme:dark){.f0{fill:#404040}.p0{fill:#fafafa}.f1{fill:#2c2c2c}.p1{fill:#e0e0e0}.f2{fill:#1f1f1f}.p2{fill:#bdbdbd}}</style>
+  <g transform="matrix(0.866,-0.5,0.866,0.5,0,35)">
+    <rect width="70" height="70" class="f0"/>
+    <path d="M10 0V70M0 10H70M20 0V70M0 20H70M30 0V70M0 30H70M40 0V70M0 40H70M50 0V70M0 50H70M60 0V70M0 60H70" stroke="#ffffff" stroke-opacity="0.05" stroke-width="0.75" fill="none"/>
+    <g class="p0">
+      <rect x="20.75" y="10.75" width="8.5" height="8.5"/>
+      <rect x="30.75" y="10.75" width="8.5" height="8.5"/>
+      <rect x="40.75" y="10.75" width="8.5" height="8.5"/>
+      <rect x="10.75" y="20.75" width="8.5" height="8.5"/>
+      <rect x="50.75" y="20.75" width="8.5" height="8.5"/>
+      <rect x="10.75" y="30.75" width="8.5" height="8.5"/>
+      <rect x="20.75" y="30.75" width="8.5" height="8.5"/>
+      <rect x="30.75" y="30.75" width="8.5" height="8.5"/>
+      <rect x="40.75" y="30.75" width="8.5" height="8.5"/>
+      <rect x="50.75" y="30.75" width="8.5" height="8.5"/>
+      <rect x="10.75" y="40.75" width="8.5" height="8.5"/>
+      <rect x="50.75" y="40.75" width="8.5" height="8.5"/>
+      <rect x="10.75" y="50.75" width="8.5" height="8.5"/>
+      <rect x="50.75" y="50.75" width="8.5" height="8.5"/>
+    </g>
+  </g>
+  <g transform="matrix(0.866,0.5,0,1,0,35)">
+    <rect width="70" height="70" class="f1"/>
+    <path d="M10 0V70M0 10H70M20 0V70M0 20H70M30 0V70M0 30H70M40 0V70M0 40H70M50 0V70M0 50H70M60 0V70M0 60H70" stroke="#ffffff" stroke-opacity="0.05" stroke-width="0.75" fill="none"/>
+    <g class="p1">
+      <rect x="10.75" y="10.75" width="8.5" height="8.5"/>
+      <rect x="50.75" y="10.75" width="8.5" height="8.5"/>
+      <rect x="10.75" y="20.75" width="8.5" height="8.5"/>
+      <rect x="50.75" y="20.75" width="8.5" height="8.5"/>
+      <rect x="10.75" y="30.75" width="8.5" height="8.5"/>
+      <rect x="50.75" y="30.75" width="8.5" height="8.5"/>
+      <rect x="10.75" y="40.75" width="8.5" height="8.5"/>
+      <rect x="50.75" y="40.75" width="8.5" height="8.5"/>
+      <rect x="20.75" y="50.75" width="8.5" height="8.5"/>
+      <rect x="30.75" y="50.75" width="8.5" height="8.5"/>
+      <rect x="40.75" y="50.75" width="8.5" height="8.5"/>
+    </g>
+  </g>
+  <g transform="matrix(0.866,-0.5,0,1,60.6218,70)">
+    <rect width="70" height="70" class="f2"/>
+    <path d="M10 0V70M0 10H70M20 0V70M0 20H70M30 0V70M0 30H70M40 0V70M0 40H70M50 0V70M0 50H70M60 0V70M0 60H70" stroke="#ffffff" stroke-opacity="0.05" stroke-width="0.75" fill="none"/>
+    <g class="p2">
+      <rect x="10.75" y="10.75" width="8.5" height="8.5"/>
+      <rect x="20.75" y="10.75" width="8.5" height="8.5"/>
+      <rect x="30.75" y="10.75" width="8.5" height="8.5"/>
+      <rect x="40.75" y="10.75" width="8.5" height="8.5"/>
+      <rect x="10.75" y="20.75" width="8.5" height="8.5"/>
+      <rect x="50.75" y="20.75" width="8.5" height="8.5"/>
+      <rect x="10.75" y="30.75" width="8.5" height="8.5"/>
+      <rect x="20.75" y="30.75" width="8.5" height="8.5"/>
+      <rect x="30.75" y="30.75" width="8.5" height="8.5"/>
+      <rect x="40.75" y="30.75" width="8.5" height="8.5"/>
+      <rect x="10.75" y="40.75" width="8.5" height="8.5"/>
+      <rect x="10.75" y="50.75" width="8.5" height="8.5"/>
+    </g>
+  </g>
 </svg>

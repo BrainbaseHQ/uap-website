@@ -2,34 +2,37 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Cursor-docs-inspired monochrome palette: near-black on white, thin
-   borders, one functional accent set reserved for capability badges. */
+/* Cursor-docs palette: warm off-white / warm near-black, thin borders,
+   one functional accent set reserved for capability badges. */
 :root {
-  --bg: #ffffff;
-  --bg-subtle: #fafafa;
-  --fg: #171717;
-  --fg-muted: #666666;
-  --border: #e6e6e6;
-  --code-bg: #f6f6f6;
+  --bg: #f7f7f4;
+  --bg-subtle: #ecebe6;
+  --card: #fcfcfa;
+  --fg: #21201c;
+  --fg-muted: #67655f;
+  --border: #e2e1dc;
+  --code-bg: #f0efea;
 }
 .dark {
-  --bg: #0a0a0a;
-  --bg-subtle: #111111;
-  --fg: #ededed;
-  --fg-muted: #9b9b9b;
-  --border: #232323;
-  --code-bg: #161616;
+  --bg: #14120b;
+  --bg-subtle: #262319;
+  --card: #1b1913;
+  --fg: #eceae4;
+  --fg-muted: #9d9a90;
+  --border: #2b2820;
+  --code-bg: #1b1913;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-subtle: var(--bg-subtle);
+  --color-card: var(--card);
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
   --color-line: var(--border);
   --color-code-bg: var(--code-bg);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, 'SF Mono', monospace;
 }
 
 html {
@@ -154,6 +157,33 @@ body {
   border-left: 2px solid var(--border);
   padding-left: 1rem;
   color: var(--fg-muted);
+}
+
+/* ── Syntax tokens (see components/Code.tsx) ───────────────────────────── */
+.tok-k {
+  color: #047857;
+}
+.tok-s {
+  color: #b45309;
+}
+.tok-n {
+  color: #0369a1;
+}
+.tok-c {
+  color: var(--fg-muted);
+  font-style: italic;
+}
+.tok-p {
+  color: var(--fg-muted);
+}
+.dark .tok-k {
+  color: #34d399;
+}
+.dark .tok-s {
+  color: #fbbf24;
+}
+.dark .tok-n {
+  color: #7dd3fc;
 }
 
 /* Table wrapper so wide matrices scroll instead of breaking layout. */

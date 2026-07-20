@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AnnotatedYaml } from '@/components/AnnotatedYaml';
+import { Code } from '@/components/Code';
 import { DocPage } from '@/components/DocPage';
 import { GITHUB_URL } from '@/lib/site';
 
@@ -11,11 +13,7 @@ export const metadata: Metadata = {
 };
 
 function Yaml({ children }: { children: string }) {
-  return (
-    <pre>
-      <code>{children}</code>
-    </pre>
-  );
+  return <Code lang="yaml">{children}</Code>;
 }
 
 export default function FormatPage() {
@@ -23,6 +21,17 @@ export default function FormatPage() {
     <DocPage
       prev={{ title: 'Introduction', href: '/docs/' }}
       next={{ title: 'Harnesses', href: '/docs/harnesses/' }}
+      toc={[
+        { id: 'annotated-example', title: 'The document' },
+        { id: 'instructions', title: 'Instructions' },
+        { id: 'commands', title: 'Commands' },
+        { id: 'subagents', title: 'Subagents' },
+        { id: 'skills', title: 'Skills' },
+        { id: 'mcp-servers', title: 'MCP servers' },
+        { id: 'secrets', title: 'Secrets' },
+        { id: 'lifecycle', title: 'Hooks & lifecycle' },
+        { id: 'guarantees', title: 'Format guarantees' },
+      ]}
     >
       <h1>The agent format</h1>
       <p className="lead">
@@ -38,30 +47,14 @@ export default function FormatPage() {
         <a href={`${GITHUB_URL}/blob/main/spec/uap.schema.json`}>JSON Schema</a>.
       </p>
 
-      <h2 id="minimal">The smallest agent</h2>
+      <h2 id="annotated-example">The document</h2>
       <p>
-        Only <code>uap</code> and <code>agent</code> are required. This is a
-        complete, installable agent:
+        From the smallest valid agent to every component in one document — the
+        spec&apos;s Appendix A example — annotated section by section:
       </p>
-      <Yaml>{`uap: 1
-
-agent:
-  name: Docs Helper
-  description: Answers questions about the docs/ folder.
-
-instructions:
-  - name: core
-    content:
-      text: |
-        You are the docs helper. Answer using the docs/ folder.
-        Cite file paths. If unsure, say so.`}</Yaml>
-      <p>
-        Any content-bearing field takes <code>{'content: { text: ... }'}</code>{' '}
-        inline or <code>{'content: { file: uap/... }'}</code> pointing at a
-        sidecar file — exactly one of the two. Bodies live in files by
-        convention (under <code>uap/</code>) so the YAML stays small and
-        diffable.
-      </p>
+      <div className="not-prose my-6">
+        <AnnotatedYaml />
+      </div>
 
       <h2 id="instructions">Instructions</h2>
       <p>

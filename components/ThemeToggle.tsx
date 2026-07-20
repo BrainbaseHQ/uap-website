@@ -21,7 +21,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Toggle color theme"
-      className="flex size-8 items-center justify-center rounded-md border border-line text-fg-muted transition-colors hover:text-fg"
+      className="flex size-7 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-bg-subtle hover:text-fg"
     >
       {/* sun / moon — render both, CSS decides; avoids hydration mismatch */}
       <svg
